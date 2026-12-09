@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subhash Sanjeewa (@sansuba) — GitHub Portfolio Dashboard</title>
+  <meta name="description" content="Interactive GitHub profile dashboard for Subhash Sanjeewa (@sansuba), Senior Software Architect — repositories, highlights, tech stack, organizations, and recent interactions." />
+  <meta property="og:title" content="Subhash Sanjeewa (@sansuba) — GitHub Portfolio Dashboard" />
+  <meta property="og:description" content="Explore repositories, architectural highlights, tech stack distribution, and recent GitHub activity." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <!-- Top Navigation / Status Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-handle">sansuba</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">portfolio-dashboard</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="sync-status" id="syncStatus" title="Data source status">
+          <span class="status-pulse" id="syncDot"></span>
+          <span id="syncText">Snapshot loaded</span>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" id="syncBtn" type="button" title="Fetch live data from GitHub API">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>Sync Live</span>
+        </button>
+
+        <button class="btn btn-ghost btn-icon" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch light / dark theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a class="btn btn-primary btn-sm" id="githubProfileLink" href="https://github.com/sansuba" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Profile Section -->
+    <section class="hero-card" aria-label="Developer Profile">
+      <div class="hero-identity">
+        <div class="avatar-wrap">
+          <img id="profileAvatar" src="https://avatars.githubusercontent.com/u/9443271?v=4" alt="Subhash Sanjeewa avatar" width="88" height="88" />
+          <span class="avatar-badge" title="Active GitHub Member since 2014">12y</span>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-title-row">
+            <h1 id="profileName">Subhash Sanjeewa</h1>
+            <span class="handle-pill" id="profileHandle">@sansuba</span>
+          </div>
+          <p class="hero-bio" id="profileBio">Senior Software Architect</p>
+          <div class="hero-facts">
+            <span class="fact-item" id="profileLocation">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Sri Lanka</span>
+            </span>
+            <span class="fact-item" id="profileJoined">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              <span>Joined Oct 2014</span>
+            </span>
+            <span class="fact-item" id="profileUpdated">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Profile updated Dec 8, 2026</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Last Active Interaction Spotlight -->
+      <div class="last-active-card" id="lastActiveSpotlight">
+        <div class="last-active-header">
+          <span class="eyebrow">
+            <span class="live-dot"></span>
+            Last Active Code Interaction
+          </span>
+          <span class="mono-pill" id="lastActiveAge">—</span>
+        </div>
+        <div class="last-active-body">
+          <div class="last-active-repo-row">
+            <strong id="lastActiveRepo">life-guide</strong>
+            <a class="sha-chip" id="lastActiveSha" href="#" target="_blank" rel="noopener noreferrer">63e1914</a>
+          </div>
+          <p class="last-active-msg" id="lastActiveMsg">Loading latest commit details...</p>
+          <div class="last-active-footer">
+            <span id="lastActiveDate" class="muted-mono">—</span>
+            <button class="link-btn" id="inspectLastActiveBtn" type="button">Inspect project →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento KPI & Analytics Strip -->
+    <section class="bento-grid" aria-label="Profile Metrics and Analytics">
+      <div class="kpi-card">
+        <div class="kpi-label">Public Repositories</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="kpiTotalRepos">13</span>
+          <span class="kpi-sub" id="kpiRepoSplit">11 original · 2 forks</span>
+        </div>
+        <div class="kpi-foot" id="kpiActiveCount">9 with code · 4 starters/scaffolds</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Organizations & Gists</div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="kpiOrgsCount">0</span>
+          <span class="kpi-sub" id="kpiOrgsSub">public orgs · 1 gist</span>
+        </div>
+        <div class="kpi-foot">Auto-updates on live GitHub sync</div>
+      </div>
+
+      <div class="kpi-card kpi-wide">
+        <div class="kpi-header-row">
+          <span class="kpi-label">Tech Stack Distribution</span>
+          <button class="text-reset-btn hidden" id="clearLangFilter" type="button">Clear filter</button>
+        </div>
+        <div class="lang-bar" id="langBar" role="img" aria-label="Programming language distribution"></div>
+        <div class="lang-legend" id="langLegend"></div>
+      </div>
+
+      <div class="kpi-card kpi-wide">
+        <div class="kpi-header-row">
+          <span class="kpi-label">Activity Timeline (Last Push Year)</span>
+          <button class="text-reset-btn hidden" id="clearYearFilter" type="button">All years</button>
+        </div>
+        <div class="timeline-bars" id="timelineBars" aria-label="Repository activity by year"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Recent Interactions Strip -->
+    <section class="panel-section" aria-label="Recent Activity Interactions">
+      <div class="section-header">
+        <div>
+          <h2>Recent Interactions &amp; Commit Stream</h2>
+          <p class="section-sub" id="activitySub">Chronological snapshot of the most recent repository pushes, commits, and public gist updates.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="toggleActivityBtn" type="button" aria-expanded="true">
+          <span>Collapse</span>
+        </button>
+      </div>
+      <div class="activity-rail" id="activityRail"></div>
+    </section>
+
+    <!-- Repository Grid Dashboard Controls -->
+    <section class="panel-section" aria-label="Repository Explorer">
+      <div class="section-header">
+        <div>
+          <h2>Repositories &amp; Project Highlights</h2>
+          <p class="section-sub">Click any card to inspect architecture highlights, root file structure, and last commit details.</p>
+        </div>
+        <div class="result-counter" id="resultCounter">Showing 13 of 13</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search repos, capabilities, languages, commits..."
+            autocomplete="off"
+            aria-label="Search repositories"
+          />
+          <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="filter-chips" id="typeChips" role="tablist" aria-label="Filter by repository type">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="original" type="button">Original</button>
+          <button class="chip" data-filter="code" type="button">Active Code</button>
+          <button class="chip" data-filter="scaffold" type="button">Starters</button>
+          <button class="chip" data-filter="fork" type="button">Forks</button>
+        </div>
+
+        <div class="toolbar-right">
+          <select id="sortSelect" class="select-input" aria-label="Sort repositories">
+            <option value="recent">Sort: Last Active</option>
+            <option value="created">Sort: Recently Created</option>
+            <option value="size">Sort: Size (Largest)</option>
+            <option value="name">Sort: Name (A–Z)</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="Layout view">
+            <button class="view-btn active" id="gridViewBtn" type="button" title="Grid Dashboard View" aria-label="Grid view">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+            </button>
+            <button class="view-btn" id="listViewBtn" type="button" title="Compact List View" aria-label="List view">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filter Banner (shown when language or year filter active) -->
+      <div class="active-filters hidden" id="activeFiltersBar"></div>
+
+      <!-- Repository Cards Container -->
+      <div class="repo-grid" id="repoGrid"></div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">⌘</div>
+        <h3>No repositories match your filters</h3>
+        <p>Try clearing your search query or switching back to all languages and years.</p>
+        <button class="btn btn-primary btn-sm" id="resetAllFiltersBtn" type="button">Reset all filters</button>
+      </div>
+    </section>
+
+    <!-- Organizations & Public Gists Section -->
+    <section class="two-col-section" aria-label="Organizations and Public Gists">
+      <div class="sub-panel">
+        <div class="sub-panel-header">
+          <h3>Organizations</h3>
+          <span class="mono-pill" id="orgsBadge">0 public</span>
+        </div>
+        <div id="orgsContainer"></div>
+      </div>
+
+      <div class="sub-panel">
+        <div class="sub-panel-header">
+          <h3>Public Gists</h3>
+          <span class="mono-pill" id="gistsBadge">1 gist</span>
+        </div>
+        <div id="gistsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Built for <strong>@sansuba</strong> · Static GitHub Pages Dashboard with live GitHub API sync</span>
+      <span class="muted-mono">Press <kbd>/</kbd> to search · <kbd>Esc</kbd> to close inspector</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Repository Inspector Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer hidden" id="repoDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badges" id="drawerBadges"></div>
+        <h2 id="drawerTitle">Repository</h2>
+      </div>
+      <button class="btn btn-ghost btn-icon" id="closeDrawerBtn" type="button" aria-label="Close inspector">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
