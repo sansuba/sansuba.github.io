@@ -169,7 +169,7 @@
     el.profileJoined.querySelector("span").textContent = `Joined ${formatMonthYear(p.created_at)}`;
     el.profileUpdated.querySelector("span").textContent = `Profile updated ${formatDate(p.updated_at)}`;
 
-    const sortedByPush = [...state.repos].sort(
+    const sortedByPush = state.repos.filter((repo) => repo.visibility !== "Private").sort(
       (a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
     );
     const latestRepo = sortedByPush[0];
@@ -214,10 +214,11 @@
 
   // Render Bento KPI Strip
   function renderMetrics() {
-    const total = state.repos.length;
-    const forks = state.repos.filter((r) => r.fork).length;
+    const publicRepos = state.repos.filter((repo) => repo.visibility !== "Private");
+    const total = publicRepos.length;
+    const forks = publicRepos.filter((r) => r.fork).length;
     const originals = total - forks;
-    const activeCode = state.repos.filter((r) => r.status === "code").length;
+    const activeCode = publicRepos.filter((r) => r.status === "code").length;
     const scaffolds = total - activeCode;
 
     el.kpiTotalRepos.textContent = String(total);
@@ -231,7 +232,7 @@
 
     // Language distribution
     const langCounts = {};
-    state.repos.forEach((r) => {
+    publicRepos.forEach((r) => {
       const lang = getLangLabel(r);
       langCounts[lang] = (langCounts[lang] || 0) + 1;
     });
@@ -267,7 +268,7 @@
 
     // Activity timeline by push year
     const yearCounts = {};
-    state.repos.forEach((r) => {
+    publicRepos.forEach((r) => {
       const yr = r.pushed_at ? new Date(r.pushed_at).getFullYear() : null;
       if (yr) yearCounts[yr] = (yearCounts[yr] || 0) + 1;
     });
@@ -331,7 +332,8 @@
 
     // Fill up to 4 cards using most recent repo pushes & gists
     if (items.length < 4) {
-      const recentRepos = [...state.repos]
+      const recentRepos = state.repos
+        .filter((repo) => repo.visibility !== "Private")
         .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0))
         .slice(0, 4);
 
@@ -421,7 +423,7 @@
         if (state.filters.sort === "created") {
           return new Date(b.created_at || 0) - new Date(a.created_at || 0);
         }
-        return new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0);
+        return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0);
       });
   }
 
@@ -474,6 +476,7 @@
         const langColor = getLangColor(lang);
         const badges = [];
         if (r.featured) badges.push(`<span class="badge badge-featured">Flagship</span>`);
+        if (r.visibility === "Private") badges.push(`<span class="badge">Private source</span>`);
         if (r.fork) badges.push(`<span class="badge badge-fork">Fork</span>`);
         if (r.status === "scaffold") badges.push(`<span class="badge badge-scaffold">Starter</span>`);
         if (r.license && r.license !== "NOASSERTION") {
@@ -490,7 +493,12 @@
           .map((t) => `<span class="tag">${esc(t)}</span>`)
           .join("");
 
-        const commitPreview = r.last_commit
+        const commitPreview = r.visibility === "Private"
+          ? `<div class="commit-preview">
+               <span class="commit-preview-text">Private source · commit details hidden</span>
+               <span class="muted-mono">Restricted</span>
+             </div>`
+          : r.last_commit
           ? `<div class="commit-preview">
                <span class="commit-preview-text"><strong class="muted-mono">${esc(r.last_commit.sha)}</strong> · ${esc(r.last_commit.message)}</span>
                <span class="muted-mono">${esc(relativeTime(r.last_commit.date))}</span>
@@ -524,7 +532,7 @@
                 <span class="lang-dot" style="background:${langColor}"></span>
                 ${esc(lang)}
               </span>
-              <span class="muted-mono">Updated ${esc(formatDate(r.pushed_at))}</span>
+              <span class="muted-mono">Updated ${r.visibility === "Private" ? "private" : esc(formatDate(r.pushed_at))}</span>
             </div>
             ${commitPreview}
           </div>
@@ -602,6 +610,7 @@
     const badges = [
       `<span class="badge">${esc(repo.category || "Repository")}</span>`,
       repo.featured ? `<span class="badge badge-featured">Flagship</span>` : "",
+      repo.visibility === "Private" ? `<span class="badge">Private source</span>` : "",
       repo.fork ? `<span class="badge badge-fork">Fork</span>` : `<span class="badge">Original</span>`,
       repo.license && repo.license !== "NOASSERTION" ? `<span class="badge">${esc(repo.license)}</span>` : "",
     ]
@@ -622,7 +631,9 @@
             .join("")}</div>`
         : `<p class="section-sub">No files pushed to the default branch yet.</p>`;
 
-    const commitHtml = repo.last_commit
+    const commitHtml = repo.visibility === "Private"
+      ? `<div class="info-box">The repository is private; commit details and repository telemetry are not shown here.</div>`
+      : repo.last_commit
       ? `<div class="commit-card">
            <div class="commit-card-head">
              <a class="sha-chip" href="${esc(repo.last_commit.url)}" target="_blank" rel="noopener noreferrer">${esc(repo.last_commit.sha)}</a>
@@ -653,15 +664,15 @@
           </div>
           <div class="kv-box">
             <div class="kv-label">Repository Size</div>
-            <div class="kv-value">${esc(formatSize(repo.size))}</div>
+            <div class="kv-value">${repo.visibility === "Private" ? "Private" : esc(formatSize(repo.size))}</div>
           </div>
           <div class="kv-box">
             <div class="kv-label">Created</div>
-            <div class="kv-value">${esc(formatDate(repo.created_at))}</div>
+            <div class="kv-value">${repo.visibility === "Private" ? "Private" : esc(formatDate(repo.created_at))}</div>
           </div>
           <div class="kv-box">
             <div class="kv-label">Last Pushed</div>
-            <div class="kv-value">${esc(formatDate(repo.pushed_at))}</div>
+            <div class="kv-value">${repo.visibility === "Private" ? "Private" : esc(formatDate(repo.pushed_at))}</div>
           </div>
           <div class="kv-box">
             <div class="kv-label">Default Branch</div>
@@ -669,7 +680,7 @@
           </div>
           <div class="kv-box">
             <div class="kv-label">Stars / Forks</div>
-            <div class="kv-value">${repo.stargazers_count || 0} ★ · ${repo.forks_count || 0} ⑂</div>
+            <div class="kv-value">${repo.visibility === "Private" ? "Private" : `${repo.stargazers_count || 0} ★ · ${repo.forks_count || 0} ⑂`}</div>
           </div>
         </div>
       </div>
@@ -756,6 +767,7 @@
 
       // Merge live repos with curated metadata by repo name
       const curatedMap = new Map(window.BASELINE_DATA.repos.map((r) => [r.name.toLowerCase(), r]));
+      const liveRepoNames = new Set(liveRepos.map((repo) => repo.name.toLowerCase()));
       state.repos = liveRepos.map((live) => {
         const curated = curatedMap.get(live.name.toLowerCase());
         if (curated) {
@@ -774,6 +786,7 @@
             updated_at: live.updated_at,
             pushed_at: live.pushed_at,
             license: live.license?.spdx_id || curated.license,
+            visibility: live.private ? "Private" : "Public",
           };
         }
         // Automatically support newly created GitHub repos
@@ -796,6 +809,7 @@
           created_at: live.created_at,
           updated_at: live.updated_at,
           pushed_at: live.pushed_at,
+          visibility: live.private ? "Private" : "Public",
           whatItDoes: live.description || "Public repository synced live from GitHub.",
           highlights: [
             live.language ? `Primary language: ${live.language}` : "Newly created or documentation repository",
@@ -806,6 +820,11 @@
           last_commit: null,
         };
       });
+      state.repos.push(
+        ...window.BASELINE_DATA.repos.filter(
+          (repo) => repo.visibility === "Private" && !liveRepoNames.has(repo.name.toLowerCase())
+        )
+      );
 
       const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       el.syncDot.className = "status-pulse";

@@ -1,8 +1,8 @@
 /*
  * Baseline verified snapshot & curated highlights for github.com/sansuba.
  * When the dashboard syncs live with GitHub API, live metrics, commits, orgs,
- * events, and any newly created repositories are merged automatically while
- * preserving these curated architectural summaries and highlights.
+ * events, and any newly created public repositories are merged automatically
+ * while preserving curated highlights and selected private project cards.
  */
 
 window.DASHBOARD_CONFIG = {
@@ -97,6 +97,68 @@ window.BASELINE_DATA = {
         author: "xgen-subhash",
         url: "https://github.com/sansuba/life-guide/commit/63e1914545250754307d0259528df98fc3beb0a7",
       },
+    },
+    {
+      name: "linker-im",
+      full_name: "sansuba/linker-im",
+      html_url: "https://github.com/sansuba/linker-im",
+      clone_url: "git@github.com:sansuba/linker-im.git",
+      fork: false,
+      featured: true,
+      status: "code",
+      visibility: "Private",
+      category: "Real-Time Communications",
+      language: "JavaScript",
+      license: null,
+      size: null,
+      stargazers_count: null,
+      forks_count: null,
+      open_issues_count: null,
+      default_branch: "main",
+      created_at: null,
+      updated_at: null,
+      pushed_at: null,
+      whatItDoes:
+        "A WebRTC collaboration app for instant audio/video rooms, chat, screen sharing, a shared whiteboard, and live location.",
+      highlights: [
+        "Room invitations, PIN/lock controls, reactions, and device management",
+        "Persistent encrypted chat with attachments and multi-message deletion",
+        "Hardened, multi-platform container deployment",
+      ],
+      tags: ["WebRTC", "Node.js", "Socket.IO", "Docker", "GHCR"],
+      files: ["server.js", "public/", "compose.portable.yml", "Dockerfile", "README.md"],
+      last_commit: null,
+    },
+    {
+      name: "WapBot",
+      full_name: "sansuba/wapbot",
+      html_url: "https://github.com/sansuba/wapbot",
+      clone_url: "git@github.com:sansuba/wapbot.git",
+      fork: false,
+      featured: true,
+      status: "code",
+      visibility: "Private",
+      category: "AI Messaging / Automation",
+      language: "JavaScript",
+      license: null,
+      size: null,
+      stargazers_count: null,
+      forks_count: null,
+      open_issues_count: null,
+      default_branch: "main",
+      created_at: null,
+      updated_at: null,
+      pushed_at: null,
+      whatItDoes:
+        "A LAN-only WhatsApp automation service that bridges approved conversations to persistent AI-agent sessions.",
+      highlights: [
+        "Browser-based setup, administration, and interactive API documentation",
+        "Claude and Gemini agent sessions with per-chat context",
+        "Token-protected controls, safety pacing, audit logs, and tracing",
+      ],
+      tags: ["WhatsApp", "Node.js", "Claude & Gemini", "Docker", "Private source"],
+      files: ["src/", "deploy/", "Dockerfile", "compose.yml", "README.md"],
+      last_commit: null,
     },
     {
       name: "Slitherlink-Problem-Generator---NodeJS",
