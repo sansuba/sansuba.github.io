@@ -133,6 +133,16 @@
     return LANG_COLORS[lang] || LANG_COLORS.Other;
   }
 
+  function getRepoTitle(repo) {
+    if (repo.displayName) return repo.displayName;
+    return String(repo.name || "")
+      .replace(/([a-z])([A-Z])/g, "$1 $2")
+      .replace(/[-_.]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/\b\w/g, (ch) => ch.toUpperCase());
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     el.toast.textContent = msg;
@@ -178,7 +188,8 @@
     const latestEvent = state.events[0];
     if (latestEvent) {
       const repoShort = (latestEvent.repo?.name || "").replace(`${username}/`, "");
-      el.lastActiveRepo.textContent = repoShort || latestRepo.name;
+      const matchedRepo = state.repos.find((r) => r.name.toLowerCase() === repoShort.toLowerCase());
+      el.lastActiveRepo.textContent = matchedRepo ? getRepoTitle(matchedRepo) : (repoShort ? getRepoTitle({ name: repoShort }) : getRepoTitle(latestRepo));
       el.lastActiveAge.textContent = relativeTime(latestEvent.created_at);
       el.lastActiveDate.textContent = `${latestEvent.type.replace("Event", "")} · ${formatDate(latestEvent.created_at)}`;
       const commit = latestEvent.payload?.commits?.[0];
@@ -196,7 +207,7 @@
         openDrawer(match);
       };
     } else {
-      el.lastActiveRepo.textContent = latestRepo.name;
+      el.lastActiveRepo.textContent = getRepoTitle(latestRepo);
       el.lastActiveAge.textContent = relativeTime(latestRepo.pushed_at);
       el.lastActiveDate.textContent = `Pushed ${formatDate(latestRepo.pushed_at)}`;
       if (latestRepo.last_commit) {
@@ -340,11 +351,11 @@
 
       recentRepos.forEach((r) => {
         if (items.length >= 4) return;
-        if (items.some((i) => i.title === r.name)) return;
+        if (items.some((i) => i.repoMatch === r.name)) return;
         items.push({
           kind: r.last_commit ? "push" : "init",
           label: r.last_commit ? `Commit ${r.last_commit.sha}` : "Initialized",
-          title: r.name,
+          title: getRepoTitle(r),
           msg: r.last_commit ? r.last_commit.message : r.whatItDoes,
           date: r.pushed_at,
           repoMatch: r.name,
@@ -405,6 +416,7 @@
         if (q) {
           const haystack = [
             r.name,
+            getRepoTitle(r),
             r.visibility || "Public",
             r.category,
             r.whatItDoes,
@@ -422,7 +434,7 @@
         return true;
       })
       .sort((a, b) => {
-        if (state.filters.sort === "name") return a.name.localeCompare(b.name);
+        if (state.filters.sort === "name") return getRepoTitle(a).localeCompare(getRepoTitle(b));
         if (state.filters.sort === "size") return (b.size || 0) - (a.size || 0);
         if (state.filters.sort === "created") {
           return new Date(b.created_at || 0) - new Date(a.created_at || 0);
@@ -516,13 +528,16 @@
                <span class="muted-mono">${esc(relativeTime(r.pushed_at))}</span>
              </div>`;
 
+        const title = getRepoTitle(r);
+
         return `
-        <article class="repo-card ${r.featured ? "featured" : ""}" tabindex="0" role="button" data-repo-name="${esc(r.name)}" aria-label="Inspect ${esc(r.name)}">
+        <article class="repo-card ${r.featured ? "featured" : ""}" tabindex="0" role="button" data-repo-name="${esc(r.name)}" aria-label="Inspect ${esc(title)}">
           <div class="repo-card-top">
             <div class="repo-head">
               <div class="repo-title-group">
                 <div class="repo-category">${esc(r.category || "Repository")}</div>
-                <h3 class="repo-name">${esc(r.name)}</h3>
+                <h3 class="repo-name">${esc(title)}</h3>
+                <div class="repo-slug">${esc(r.name)}</div>
               </div>
               <div class="badges-row">${badges.join("")}</div>
             </div>
@@ -628,7 +643,7 @@
       .join("");
 
     el.drawerBadges.innerHTML = badges;
-    el.drawerTitle.textContent = repo.name;
+    el.drawerTitle.textContent = getRepoTitle(repo);
 
     const highlightsHtml = (repo.highlights || [])
       .map((h) => `<li>${esc(h)}</li>`)

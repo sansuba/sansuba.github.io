@@ -1060,6 +1060,14 @@ body {
   word-break: break-word;
 }
 
+.repo-slug {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+
 .badges-row {
   display: flex;
   align-items: center;

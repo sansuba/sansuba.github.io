@@ -55,6 +55,7 @@ window.BASELINE_DATA = {
     // ==================== PUBLIC REPOSITORIES (14) ====================
     {
       name: "life-guide",
+      displayName: "Life Guide",
       full_name: "sansuba/life-guide",
       html_url: "https://github.com/sansuba/life-guide",
       clone_url: "https://github.com/sansuba/life-guide.git",
@@ -106,6 +107,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "sansuba.github.io",
+      displayName: "Sansuba Portfolio",
       full_name: "sansuba/sansuba.github.io",
       html_url: "https://github.com/sansuba/sansuba.github.io",
       clone_url: "https://github.com/sansuba/sansuba.github.io.git",
@@ -143,6 +145,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "Slitherlink-Problem-Generator---NodeJS",
+      displayName: "Slitherlink Problem Generator",
       full_name: "sansuba/Slitherlink-Problem-Generator---NodeJS",
       html_url: "https://github.com/sansuba/Slitherlink-Problem-Generator---NodeJS",
       clone_url: "https://github.com/sansuba/Slitherlink-Problem-Generator---NodeJS.git",
@@ -173,6 +176,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "Transaction-Processing",
+      displayName: "Transaction Processing",
       full_name: "sansuba/Transaction-Processing",
       html_url: "https://github.com/sansuba/Transaction-Processing",
       clone_url: "https://github.com/sansuba/Transaction-Processing.git",
@@ -209,6 +213,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "lookme.github.io",
+      displayName: "LookMe Web",
       full_name: "sansuba/lookme.github.io",
       html_url: "https://github.com/sansuba/lookme.github.io",
       clone_url: "https://github.com/sansuba/lookme.github.io.git",
@@ -239,6 +244,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "DevHelper",
+      displayName: "Dev Helper",
       full_name: "sansuba/DevHelper",
       html_url: "https://github.com/sansuba/DevHelper",
       clone_url: "https://github.com/sansuba/DevHelper.git",
@@ -275,6 +281,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "coding_practice",
+      displayName: "Coding Practice",
       full_name: "sansuba/coding_practice",
       html_url: "https://github.com/sansuba/coding_practice",
       clone_url: "https://github.com/sansuba/coding_practice.git",
@@ -320,6 +327,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "swifthelper",
+      displayName: "Swift Helper",
       full_name: "sansuba/swifthelper",
       html_url: "https://github.com/sansuba/swifthelper",
       clone_url: "https://github.com/sansuba/swifthelper.git",
@@ -357,6 +365,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "swagger-codegen",
+      displayName: "Swagger Codegen",
       full_name: "sansuba/swagger-codegen",
       html_url: "https://github.com/sansuba/swagger-codegen",
       clone_url: "https://github.com/sansuba/swagger-codegen.git",
@@ -393,6 +402,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "notification_manager",
+      displayName: "Notification Manager",
       full_name: "sansuba/notification_manager",
       html_url: "https://github.com/sansuba/notification_manager",
       clone_url: "https://github.com/sansuba/notification_manager.git",
@@ -423,6 +433,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "chatterhelper",
+      displayName: "Chatter Helper",
       full_name: "sansuba/chatterhelper",
       html_url: "https://github.com/sansuba/chatterhelper",
       clone_url: "https://github.com/sansuba/chatterhelper.git",
@@ -466,6 +477,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "vue-clipboard2",
+      displayName: "Vue Clipboard 2",
       full_name: "sansuba/vue-clipboard2",
       html_url: "https://github.com/sansuba/vue-clipboard2",
       clone_url: "https://github.com/sansuba/vue-clipboard2.git",
@@ -502,6 +514,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "ColorConvertor",
+      displayName: "Color Convertor",
       full_name: "sansuba/ColorConvertor",
       html_url: "https://github.com/sansuba/ColorConvertor",
       clone_url: "https://github.com/sansuba/ColorConvertor.git",
@@ -538,6 +551,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "SSRecPlayer",
+      displayName: "SS Rec Player",
       full_name: "sansuba/SSRecPlayer",
       html_url: "https://github.com/sansuba/SSRecPlayer",
       clone_url: "https://github.com/sansuba/SSRecPlayer.git",
@@ -576,6 +590,7 @@ window.BASELINE_DATA = {
     // ==================== PRIVATE REPOSITORIES (21) ====================
     {
       name: "linker-im",
+      displayName: "Linker IM",
       full_name: "sansuba/linker-im",
       html_url: "https://github.com/sansuba/linker-im",
       clone_url: "git@github.com:sansuba/linker-im.git",
@@ -606,7 +621,8 @@ window.BASELINE_DATA = {
       last_commit: null,
     },
     {
-      name: "WapBot",
+      name: "wapbot",
+      displayName: "WapBot",
       full_name: "sansuba/wapbot",
       html_url: "https://github.com/sansuba/wapbot",
       clone_url: "git@github.com:sansuba/wapbot.git",
@@ -638,6 +654,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "xaieduation",
+      displayName: "XAI Education",
       full_name: "sansuba/xaieduation",
       html_url: "https://github.com/sansuba/xaieduation",
       clone_url: "git@github.com:sansuba/xaieduation.git",
@@ -668,6 +685,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "lms",
+      displayName: "LearnPulse LMS",
       full_name: "sansuba/lms",
       html_url: "https://github.com/sansuba/lms",
       clone_url: "git@github.com:sansuba/lms.git",
@@ -698,6 +716,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "release-tool",
+      displayName: "Release Tool",
       full_name: "sansuba/release-tool",
       html_url: "https://github.com/sansuba/release-tool",
       clone_url: "git@github.com:sansuba/release-tool.git",
@@ -728,6 +747,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "linkme",
+      displayName: "LinkMe",
       full_name: "sansuba/linkme",
       html_url: "https://github.com/sansuba/linkme",
       clone_url: "git@github.com:sansuba/linkme.git",
@@ -758,6 +778,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "submin-agentic-org-platform",
+      displayName: "Submin Agentic Org Platform",
       full_name: "sansuba/submin-agentic-org-platform",
       html_url: "https://github.com/sansuba/submin-agentic-org-platform",
       clone_url: "git@github.com:sansuba/submin-agentic-org-platform.git",
@@ -788,6 +809,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "edpass-customer-portal",
+      displayName: "EdPass Customer Portal",
       full_name: "sansuba/edpass-customer-portal",
       html_url: "https://github.com/sansuba/edpass-customer-portal",
       clone_url: "git@github.com:sansuba/edpass-customer-portal.git",
@@ -818,6 +840,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "lookme",
+      displayName: "LookMe Mobile",
       full_name: "sansuba/lookme",
       html_url: "https://github.com/sansuba/lookme",
       clone_url: "git@github.com:sansuba/lookme.git",
@@ -848,6 +871,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "XPensar",
+      displayName: "XPensar",
       full_name: "sansuba/XPensar",
       html_url: "https://github.com/sansuba/XPensar",
       clone_url: "git@github.com:sansuba/XPensar.git",
@@ -878,6 +902,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "comms-whatsapp",
+      displayName: "Comms WhatsApp",
       full_name: "sansuba/comms-whatsapp",
       html_url: "https://github.com/sansuba/comms-whatsapp",
       clone_url: "git@github.com:sansuba/comms-whatsapp.git",
@@ -908,6 +933,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "plan-pal",
+      displayName: "Plan Pal",
       full_name: "sansuba/plan-pal",
       html_url: "https://github.com/sansuba/plan-pal",
       clone_url: "git@github.com:sansuba/plan-pal.git",
@@ -938,6 +964,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "builder-aura-zone",
+      displayName: "Builder Aura Zone",
       full_name: "sansuba/builder-aura-zone",
       html_url: "https://github.com/sansuba/builder-aura-zone",
       clone_url: "git@github.com:sansuba/builder-aura-zone.git",
@@ -968,6 +995,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "eda-practices-v1",
+      displayName: "EDA Practices v1",
       full_name: "sansuba/eda-practices-v1",
       html_url: "https://github.com/sansuba/eda-practices-v1",
       clone_url: "git@github.com:sansuba/eda-practices-v1.git",
@@ -998,6 +1026,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "statistics",
+      displayName: "Statistics",
       full_name: "sansuba/statistics",
       html_url: "https://github.com/sansuba/statistics",
       clone_url: "git@github.com:sansuba/statistics.git",
@@ -1028,6 +1057,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "journey_timeline",
+      displayName: "Journey Timeline",
       full_name: "sansuba/journey_timeline",
       html_url: "https://github.com/sansuba/journey_timeline",
       clone_url: "git@github.com:sansuba/journey_timeline.git",
@@ -1058,6 +1088,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "programming_for_ai",
+      displayName: "Programming for AI",
       full_name: "sansuba/programming_for_ai",
       html_url: "https://github.com/sansuba/programming_for_ai",
       clone_url: "git@github.com:sansuba/programming_for_ai.git",
@@ -1088,6 +1119,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "pikbokz-db",
+      displayName: "Pikbokz DB",
       full_name: "sansuba/pikbokz-db",
       html_url: "https://github.com/sansuba/pikbokz-db",
       clone_url: "git@github.com:sansuba/pikbokz-db.git",
@@ -1118,6 +1150,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "pikbokz-admin",
+      displayName: "Pikbokz Admin",
       full_name: "sansuba/pikbokz-admin",
       html_url: "https://github.com/sansuba/pikbokz-admin",
       clone_url: "git@github.com:sansuba/pikbokz-admin.git",
@@ -1148,6 +1181,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "cwp_control_mobile",
+      displayName: "CWP Control Mobile",
       full_name: "sansuba/cwp_control_mobile",
       html_url: "https://github.com/sansuba/cwp_control_mobile",
       clone_url: "git@github.com:sansuba/cwp_control_mobile.git",
@@ -1178,6 +1212,7 @@ window.BASELINE_DATA = {
     },
     {
       name: "coderdb",
+      displayName: "Coder DB",
       full_name: "sansuba/coderdb",
       html_url: "https://github.com/sansuba/coderdb",
       clone_url: "git@github.com:sansuba/coderdb.git",
