@@ -1085,6 +1085,24 @@ body {
   border-color: rgba(99, 102, 241, 0.35);
 }
 
+.badge-public {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+.badge-private {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  border-color: rgba(244, 63, 94, 0.32);
+}
+
+[data-theme="light"] .badge-private {
+  background: rgba(225, 29, 72, 0.1);
+  color: #be123c;
+  border-color: rgba(225, 29, 72, 0.28);
+}
+
 .badge-fork {
   background: var(--amber-soft);
   color: var(--amber);

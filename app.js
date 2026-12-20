@@ -11,7 +11,7 @@
     repos: structuredClone(window.BASELINE_DATA.repos),
     filters: {
       search: "",
-      type: "all", // all | original | code | scaffold | fork
+      type: "all", // all | public | private | original | code | scaffold | fork
       language: null,
       year: null,
       sort: "recent", // recent | created | size | name
@@ -214,25 +214,26 @@
 
   // Render Bento KPI Strip
   function renderMetrics() {
-    const publicRepos = state.repos.filter((repo) => repo.visibility !== "Private");
-    const total = publicRepos.length;
-    const forks = publicRepos.filter((r) => r.fork).length;
+    const allRepos = state.repos;
+    const publicRepos = allRepos.filter((repo) => repo.visibility !== "Private");
+    const privateRepos = allRepos.filter((repo) => repo.visibility === "Private");
+    const total = allRepos.length;
+    const forks = allRepos.filter((r) => r.fork).length;
     const originals = total - forks;
-    const activeCode = publicRepos.filter((r) => r.status === "code").length;
-    const scaffolds = total - activeCode;
+    const activeCode = allRepos.filter((r) => r.status === "code").length;
 
     el.kpiTotalRepos.textContent = String(total);
-    el.kpiRepoSplit.textContent = `${originals} original · ${forks} fork${forks === 1 ? "" : "s"}`;
-    el.kpiActiveCount.textContent = `${activeCode} with code · ${scaffolds} starter${scaffolds === 1 ? "" : "s"}/scaffolds`;
+    el.kpiRepoSplit.textContent = `${publicRepos.length} public · ${privateRepos.length} private`;
+    el.kpiActiveCount.textContent = `${originals} original · ${forks} fork${forks === 1 ? "" : "s"} · ${activeCode} with code`;
 
     const orgCount = state.organizations.length;
     const gistCount = state.gists.length;
     el.kpiOrgsCount.textContent = String(orgCount);
     el.kpiOrgsSub.textContent = `public org${orgCount === 1 ? "" : "s"} · ${gistCount} gist${gistCount === 1 ? "" : "s"}`;
 
-    // Language distribution
+    // Language distribution across all repositories
     const langCounts = {};
-    publicRepos.forEach((r) => {
+    allRepos.forEach((r) => {
       const lang = getLangLabel(r);
       langCounts[lang] = (langCounts[lang] || 0) + 1;
     });
@@ -387,6 +388,8 @@
 
     return state.repos
       .filter((r) => {
+        if (state.filters.type === "public" && r.visibility === "Private") return false;
+        if (state.filters.type === "private" && r.visibility !== "Private") return false;
         if (state.filters.type === "original" && r.fork) return false;
         if (state.filters.type === "fork" && !r.fork) return false;
         if (state.filters.type === "code" && r.status !== "code") return false;
@@ -402,6 +405,7 @@
         if (q) {
           const haystack = [
             r.name,
+            r.visibility || "Public",
             r.category,
             r.whatItDoes,
             r.language || "docs starter",
@@ -476,7 +480,11 @@
         const langColor = getLangColor(lang);
         const badges = [];
         if (r.featured) badges.push(`<span class="badge badge-featured">Flagship</span>`);
-        if (r.visibility === "Private") badges.push(`<span class="badge">Private source</span>`);
+        if (r.visibility === "Private") {
+          badges.push(`<span class="badge badge-private">Private</span>`);
+        } else {
+          badges.push(`<span class="badge badge-public">Public</span>`);
+        }
         if (r.fork) badges.push(`<span class="badge badge-fork">Fork</span>`);
         if (r.status === "scaffold") badges.push(`<span class="badge badge-scaffold">Starter</span>`);
         if (r.license && r.license !== "NOASSERTION") {
@@ -610,7 +618,9 @@
     const badges = [
       `<span class="badge">${esc(repo.category || "Repository")}</span>`,
       repo.featured ? `<span class="badge badge-featured">Flagship</span>` : "",
-      repo.visibility === "Private" ? `<span class="badge">Private source</span>` : "",
+      repo.visibility === "Private"
+        ? `<span class="badge badge-private">Private</span>`
+        : `<span class="badge badge-public">Public</span>`,
       repo.fork ? `<span class="badge badge-fork">Fork</span>` : `<span class="badge">Original</span>`,
       repo.license && repo.license !== "NOASSERTION" ? `<span class="badge">${esc(repo.license)}</span>` : "",
     ]
@@ -629,6 +639,8 @@
         ? `<div class="files-wrap">${repo.files
             .map((f) => `<span class="file-chip ${f.endsWith("/") ? "dir" : ""}">${esc(f)}</span>`)
             .join("")}</div>`
+        : repo.visibility === "Private"
+        ? `<p class="section-sub">Repository file structure is hidden for private repositories.</p>`
         : `<p class="section-sub">No files pushed to the default branch yet.</p>`;
 
     const commitHtml = repo.visibility === "Private"

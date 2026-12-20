@@ -107,12 +107,12 @@
     <!-- Bento KPI & Analytics Strip -->
     <section class="bento-grid" aria-label="Profile Metrics and Analytics">
       <div class="kpi-card">
-        <div class="kpi-label">Public Repositories</div>
+        <div class="kpi-label">Total Repositories</div>
         <div class="kpi-value-row">
-          <span class="kpi-value" id="kpiTotalRepos">13</span>
-          <span class="kpi-sub" id="kpiRepoSplit">11 original · 2 forks</span>
+          <span class="kpi-value" id="kpiTotalRepos">35</span>
+          <span class="kpi-sub" id="kpiRepoSplit">14 public · 21 private</span>
         </div>
-        <div class="kpi-foot" id="kpiActiveCount">9 with code · 4 starters/scaffolds</div>
+        <div class="kpi-foot" id="kpiActiveCount">33 original · 2 forks · 28 with code</div>
       </div>
 
       <div class="kpi-card">
@@ -135,7 +135,7 @@
 
       <div class="kpi-card kpi-wide">
         <div class="kpi-header-row">
-          <span class="kpi-label">Activity Timeline (Last Push Year)</span>
+          <span class="kpi-label">Public Activity Timeline (Last Push Year)</span>
           <button class="text-reset-btn hidden" id="clearYearFilter" type="button">All years</button>
         </div>
         <div class="timeline-bars" id="timelineBars" aria-label="Repository activity by year"></div>
@@ -161,9 +161,9 @@
       <div class="section-header">
         <div>
           <h2>Repositories &amp; Project Highlights</h2>
-          <p class="section-sub">Browse public repositories and selected private-source projects. Click a card to inspect its highlights and available metadata.</p>
+          <p class="section-sub">Browse all public and private repositories. Click any card to inspect its highlights and available metadata.</p>
         </div>
-        <div class="result-counter" id="resultCounter">Showing 13 of 13</div>
+        <div class="result-counter" id="resultCounter">Showing 35 of 35</div>
       </div>
 
       <div class="toolbar">
@@ -181,6 +181,8 @@
 
         <div class="filter-chips" id="typeChips" role="tablist" aria-label="Filter by repository type">
           <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="public" type="button">Public</button>
+          <button class="chip" data-filter="private" type="button">Private</button>
           <button class="chip" data-filter="original" type="button">Original</button>
           <button class="chip" data-filter="code" type="button">Active Code</button>
           <button class="chip" data-filter="scaffold" type="button">Starters</button>
