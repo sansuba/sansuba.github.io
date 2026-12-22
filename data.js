@@ -7,7 +7,7 @@
 
 window.DASHBOARD_CONFIG = {
   username: "sansuba",
-  snapshotDate: "2026-12-20T18:35:00Z",
+  snapshotDate: "2026-12-22T11:50:00Z",
 };
 
 window.LANGUAGE_COLORS = {
@@ -587,7 +587,39 @@ window.BASELINE_DATA = {
       },
     },
 
-    // ==================== PRIVATE REPOSITORIES (21) ====================
+    // ==================== PRIVATE REPOSITORIES (22) ====================
+    {
+      name: "mergeman",
+      displayName: "MergeMan",
+      full_name: "sansuba/mergeman",
+      html_url: "https://github.com/sansuba/mergeman",
+      clone_url: "git@github.com:sansuba/mergeman.git",
+      fork: false,
+      featured: true,
+      status: "code",
+      visibility: "Private",
+      category: "Developer Tools / Visual Git",
+      language: "TypeScript",
+      license: "MIT",
+      size: null,
+      stargazers_count: null,
+      forks_count: null,
+      open_issues_count: null,
+      default_branch: "main",
+      created_at: null,
+      updated_at: null,
+      pushed_at: null,
+      whatItDoes:
+        "Electron & React Flow visual Git workspace with interactive branch buckets, branch tree view, commit bubbles, drag-and-drop cherry-picking, embedded Git CLI, and GitHub API / SSO integration.",
+      highlights: [
+        "Interactive branch buckets, Branch Tree View with merge pruning, wildcard search, and branch pinning",
+        "Drag-and-drop commit cherry-picking with automatic conflict rollback and commit history paging",
+        "Native local Git CLI console paired with GitHub PAT & OAuth Device Flow SSO",
+      ],
+      tags: ["Electron", "React Flow", "TypeScript", "Git GUI", "GitHub API"],
+      files: ["electron/", "src/", "index.html", "package.json", "tsconfig.json", "vite.config.ts", "README.md"],
+      last_commit: null,
+    },
     {
       name: "linker-im",
       displayName: "Linker IM",
